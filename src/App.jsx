@@ -1,7 +1,10 @@
 // src/App.js
 import { useState, useEffect } from "react";
 import "./App.css";
-
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Grid from '@mui/material/Grid';
 import { getHexagram } from "./constants/lookup.js";
 import HexagramInfoCard from "./components/HexagramInfoCard.jsx";
 
@@ -59,23 +62,6 @@ function App() {
     };
   };
 
-  const renderCoin = (side) => (side === 1 ? "🙂 Heads" : "🙃 Tails");
-
-  const renderLine = (value) => {
-    switch (value) {
-      case 6:
-        return "old yin (⚋ changing)";
-      case 7:
-        return "young yang (⚊)";
-      case 8:
-        return "young yin (⚋)";
-      case 9:
-        return "old yang (⚊ changing)";
-      default:
-        return "";
-    }
-  };
-
   return (
     <div style={{ textAlign: "center", fontFamily: "Arial, sans-serif" }}>
       <h2>Coin Toss Simulator</h2>
@@ -83,77 +69,29 @@ function App() {
 
       {rounds.length > 0 && (
         <>
-          {/* <table
-            style={{
-              margin: "0 auto",
-              borderCollapse: "collapse",
-              width: "70%",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
-              borderRadius: "8px",
-              overflow: "hidden",
-            }}
-          >
-            <thead>
-              <tr style={{ backgroundColor: "#4CAF50", color: "white" }}>
-                <th style={{ padding: "12px" }}>Coin 1</th>
-                <th style={{ padding: "12px" }}>Coin 2</th>
-                <th style={{ padding: "12px" }}>Coin 3</th>
-                <th style={{ padding: "12px" }}>Total Value</th>
-               <th style={{ padding: "12px" }}>Line</th> 
-              </tr>
-            </thead>
-            <tbody>
-              {[...rounds].reverse().map((round, roundIndex) => {
-                const value = calculateRoundValue(round);
-                return (
-                  <tr
-                    key={roundIndex}
-                    style={{
-                      backgroundColor:
-                        roundIndex % 2 === 0 ? "#f9f9f9" : "#ffffff",
-                    }}
-                  >
-                    {round.map((side, coinIndex) => (
-                      <td
-                        key={coinIndex}
-                        style={{ padding: "10px", fontSize: "1.1rem" }}
-                      >
-                        {renderCoin(side)}
-                      </td>
-                    ))}
-                    <td style={{ padding: "10px", fontWeight: "bold" }}>
-                      {value}
-                    </td>
-                    <td style={{ padding: "10px", fontSize: "1.1rem" }}>
-                      {renderLine(value)}
-                    </td> 
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table> */}
 
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              gap: "2rem",
-              marginTop: "2rem",
-            }}
-          >
+    <Box sx={{ flexGrow: 1 }}>
+    <Grid container spacing={2}>
+    <Grid size={6}>
             {hexPrimary && (
               <HexagramInfoCard
                 hexagram={hexPrimary}
                 lines={hexPrimary.lines}
+                title={"Primary Hex"}
               />
             )}
+    </Grid>
+    <Grid size={6}>
             {hexSecondary && (
               <HexagramInfoCard
                 hexagram={hexSecondary}
                 lines={hexSecondary.lines}
+                title={"Transformed Hex"}
               />
             )}
-          </div>
+    </Grid>
+     </Grid>
+    </Box>
         </>
       )}
 

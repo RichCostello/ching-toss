@@ -1,6 +1,6 @@
 import { HexagramImage } from "./HexagramImage.jsx";
 
-export default function HexagramInfoCard({ hexagram, lines }) {
+export default function HexagramInfoCard({ hexagram, lines, title }) {
   const { name, number, description, interpretation } = hexagram;
 
   // "interpretation.lines" is an array of objects with { poem, expl }
@@ -17,22 +17,22 @@ export default function HexagramInfoCard({ hexagram, lines }) {
     .filter(Boolean);
 
   const renderLineMeaning = (val) => {
-    if (val === 6) return "Old Yin (⚋ changing)";
-    if (val === 9) return "Old Yang (⚊ changing)";
+    if (val === 6 || val === 9) return "Changing Lines";
+    //if (val === 9) return "Old Yang (⚊ changing)";
     return "";
   };
 
   return (
     <div
-      className="hexagram-card"
+      className="hexagram-card coin-toss"
       style={{
         padding: "1rem",
         border: "1px solid #ddd",
         borderRadius: "8px",
         boxShadow: "0 2px 6px rgba(0,0,0,0.1)",
-        maxWidth: "450px",
       }}
     >
+      <h3>{title}</h3>
       <HexagramImage lines={lines} />
 
       <div style={{ display: "flex", flexDirection: "column", width: "auto" }}>

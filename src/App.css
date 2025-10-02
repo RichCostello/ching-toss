@@ -1,5 +1,5 @@
 #root {
-  max-width: 1280px;
+ /* max-width: 1280px;*/
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
@@ -32,6 +32,20 @@
   flex: 0 0 15%;
   min-height: 100px;
   height: 100px;
+}
+
+.hexagram-card.coin-toss {
+  display:block;
+}
+
+.coin-toss .hex-img .yin,
+.coin-toss .hex-img .yang {
+  width: 100px;
+}
+
+.coin-toss .title {
+  text-align: start;
+  padding-left: 35px;
 }
 
 @media (max-width: 600px) {
@@ -167,24 +181,7 @@
   justify-content: space-between;
 }
 
-.popover-trigram {
-  font-family: monospace !important;
-}
 
-.popover-trigram h4.title {
-  text-transform: uppercase !important;
-  margin: 0px !important;
-  font-weight: 700 !important;
-}
-
-.popover-trigram b {
-  font-weight: 700 !important;
-}
-
-.popover-trigram .image span:nth-of-type(1),
-.popover-trigram .animal span:nth-of-type(1) {
-  font-size: 2.0em !important;
-}
 
 .linesblock {
   margin-inline-start: 80px;
@@ -247,8 +244,16 @@
 /* changing lines */
 
 .hex-img .changing-line {
-  border: 2px dashed red;
-  background-color: rgba(255, 0, 0, 0.1);
+  /*border: 2px dashed red;
+  background-color: rgba(255, 0, 0, 0.1);*/
+}
+
+.yang.changing-line span {
+  background: red;
+}
+
+.yin.changing-line span {
+  background: red;
 }
 
 .hexagram-card {
