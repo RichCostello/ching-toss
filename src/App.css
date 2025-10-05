@@ -5,37 +5,25 @@
   text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
 /*
- * HexagramImage
+ * HexTossImage
  */
-.hexagram-card {
+.hextoss-card {
   display: flex;
   flex-wrap: nowrap;
   background-color: #ddd;
   padding: 2.5% 2.5%;
 }
 
-.hexagram-card .hex-img {
+.hextoss-card .hex-img {
   flex: 0 0 15%;
   min-height: 100px;
   height: 100px;
 }
 
-.hexagram-card.coin-toss {
+.hextoss-card.coin-toss {
   display:block;
+  min-width:350px
 }
 
 .coin-toss .hex-img .yin,
@@ -48,29 +36,34 @@
   padding-left: 35px;
 }
 
+/* tabs */
+.css-1hqdth1-MuiTabs-list {
+  justify-content: start !important;
+}
+
 @media (max-width: 600px) {
-  .hexagram-card .hex-img {
+  .hextoss-card .hex-img {
     flex: 0 0 25%;
   }
 }
 
-.hexagram-card>.title {
+.hextoss-card>.title {
   flex: 0 0 60%;
   margin-left: 2.5%;
 }
 
 @media (max-width: 680px) {
-  .hexagram-card>.title {
+  .hextoss-card>.title {
     flex: 0 0 30%;
   }
 }
 
-.hexagram-card>.title h3,
-.hexagram-card>.title h2 {
+.hextoss-card>.title h3,
+.hextoss-card>.title h2 {
   margin: 0px;
 }
 
-.hexagram-card .trigrams {
+.hextoss-card .trigrams {
   border-radius: 2px;
   background-color: #1DF688;
   box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.15);
@@ -80,20 +73,20 @@
   font-size: 2.0em;
 }
 
-.hexagram-card .trigrams hr {
+.hextoss-card .trigrams hr {
   margin-top: 5px !important;
   margin-bottom: 5px !important;
 }
 
-.hexagram-card .trigrams .tri-img {
+.hextoss-card .trigrams .tri-img {
   flex: 0 0 50%;
   justify-content: space-around;
   box-shadow: none;
   text-shadow: none;
 }
 
-.hexagram-card .trigrams .above,
-.hexagram-card .trigrams .below {
+.hextoss-card .trigrams .above,
+.hextoss-card .trigrams .below {
   min-height: 40px;
   height: 40px;
   display: flex;
@@ -130,6 +123,10 @@
 @media (max-width: 600px) {
   .lines-hex-card .hex-img {
     flex: 0 0 25%;
+  }
+
+  .hextoss-card.coin-toss {
+    min-width: 280px
   }
 }
 
@@ -187,7 +184,7 @@
   margin-inline-start: 80px;
 }
 /*
- * HexagramImage
+ * HexTossImage
  */
 .hex-img,
 .tri-img {
@@ -256,24 +253,24 @@
   background: red;
 }
 
-.hexagram-card {
+.hextoss-card {
   padding: 1rem;
   border: 1px solid #ddd;
   border-radius: 8px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
-.hexagram-card .changing-lines {
+.hextoss-card .changing-lines {
   margin-top: 1rem;
   text-align: left;
 }
 
-.hexagram-card .changing-lines ul {
+.hextoss-card .changing-lines ul {
   list-style: none;
   padding-left: 0;
 }
 
-.hexagram-card .changing-lines li {
+.hextoss-card .changing-lines li {
   margin: 0.25rem 0;
   font-weight: bold;
   color: #b22222;

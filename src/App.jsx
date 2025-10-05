@@ -4,15 +4,18 @@ import "./App.css";
 import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
-import Grid from '@mui/material/Grid';
+import Grid from '@mui/material/Grid2';
 import { getHexagram } from "./constants/lookup.js";
-import HexagramInfoCard from "./components/HexagramInfoCard.jsx";
+import HexTossInfoCard from "./components/HexaTossInfoCard.jsx";
+import PrimaryTab from "./components/PrimaryTab.jsx";
+
 
 function App() {
   const [rounds, setRounds] = useState([]);
   const [tossed, setTossed] = useState(0);
   const [hexPrimary, setHexPrimary] = useState(null);
   const [hexSecondary, setHexSecondary] = useState(null);
+
 
   useEffect(() => {
     fetch("./iching_deoxy.json")
@@ -72,22 +75,33 @@ function App() {
 
     <Box sx={{ flexGrow: 1 }}>
     <Grid container spacing={2}>
-    <Grid size={6}>
+    <Grid size={{ xs: 12, md: 6 }}>
             {hexPrimary && (
-              <HexagramInfoCard
+              <HexTossInfoCard
                 hexagram={hexPrimary}
                 lines={hexPrimary.lines}
                 title={"Primary Hex"}
               />
-            )}
+            )} 
     </Grid>
-    <Grid size={6}>
+    <Grid size={{ xs: 12, md: 6 }}>
             {hexSecondary && (
-              <HexagramInfoCard
+              <HexTossInfoCard
                 hexagram={hexSecondary}
                 lines={hexSecondary.lines}
                 title={"Transformed Hex"}
               />
+              
+            )}
+    </Grid>
+    <Grid size={12}>
+    {hexPrimary && (
+      <div className="primaryTabcont">
+        <PrimaryTab 
+         hexagram={hexPrimary}
+         lines={hexPrimary.lines}
+        /> 
+      </div>
             )}
     </Grid>
      </Grid>

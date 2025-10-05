@@ -1,5 +1,6 @@
-// src/components/HexagramImage.jsx
+// src/components/HexTossImage.jsx
 import { getTrigramByName } from "../constants/lookup.js";
+
 
 export const YinLine = ({ isChanging }) => (
   <div className={`yin ${isChanging ? "changing-line" : ""}`}>
@@ -14,7 +15,7 @@ export const YangLine = ({ isChanging }) => (
   </div>
 );
 
-export const HexagramImage = ({ lines }) => {
+export const HexTossImage = ({ lines }) => {
   // lines is an array of 6 values (6,7,8,9), bottom to top
   // render from top to bottom visually → reverse
   const renderedLines = [...lines].reverse().map((value, index) => {
