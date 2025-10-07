@@ -8,6 +8,7 @@ import Grid from '@mui/material/Grid2';
 import { getHexagram } from "./constants/lookup.js";
 import HexTossInfoCard from "./components/HexaTossInfoCard.jsx";
 import PrimaryTab from "./components/PrimaryTab.jsx";
+import SecondaryTab from "./components/SecondaryTab.jsx";
 
 
 function App() {
@@ -94,12 +95,22 @@ function App() {
               
             )}
     </Grid>
-    <Grid size={12}>
+    <Grid size={{ xs: 12, md: 6 }}>
     {hexPrimary && (
       <div className="primaryTabcont">
         <PrimaryTab 
          hexagram={hexPrimary}
          lines={hexPrimary.lines}
+        /> 
+      </div>
+            )}
+    </Grid>
+    <Grid size={{ xs: 12, md: 6 }}>
+    {hexPrimary && (
+      <div className="primaryTabcont">
+        <SecondaryTab 
+         hexagram={hexSecondary}
+         lines={hexSecondary.lines}
         /> 
       </div>
             )}
